@@ -1,0 +1,72 @@
+/* Commission-Agent Consignment Ledger — the few components the shared kit does
+   not carry. Built from the kit's tokens so light and dark both work. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h2.sub, .panel h3.sub { margin: 28px 0 8px; font-size: 1rem; }
+.panel p.hint, .panel .hint { font-size: .82rem; color: var(--ink-3); font-weight: 400; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+
+input[type=date] { width: 100%; font: inherit; font-size: .95rem; padding: 10px 12px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+input[type=date]:focus { outline: 2px solid var(--tool); outline-offset: 1px; border-color: var(--tool); }
+a.btn { display: inline-block; text-decoration: none; }
+
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 12px; align-items: end; }
+.grid4 .span2 { grid-column: span 2; }
+.grid4 .span4 { grid-column: 1 / -1; }
+.grid4 .btnrow { margin-top: 2px; margin-bottom: 14px; }
+.field.narrow { max-width: 220px; }
+@media (max-width: 720px) {
+  .grid4 { grid-template-columns: 1fr 1fr; }
+  .grid4 .span2, .grid4 .span4 { grid-column: 1 / -1; }
+}
+
+.tablewrap { overflow-x: auto; }
+table.list { min-width: 640px; }
+table.list td.mono { font-family: var(--mono); font-size: .8rem; }
+table.list td .sub2 { display: block; font-size: .76rem; color: var(--ink-3); }
+table.list td.acts { white-space: nowrap; text-align: right; }
+table.list button { font: inherit; font-size: .76rem; cursor: pointer; padding: 4px 9px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+table.list button:hover { color: var(--bad); border-color: var(--bad); }
+table.tariff input, table.tariff select { padding: 7px 9px; font-size: .85rem; }
+
+.pos { color: var(--ok); }
+.neg { color: var(--bad); }
+
+/* the patti preview and statement sheet */
+.sheet { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 16px 0; background: var(--surface); }
+.sheet h3 { margin: 0 0 2px; font-size: 1.05rem; }
+.sheet .meta { font-size: .82rem; color: var(--ink-3); margin: 0 0 12px; }
+.sheet .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 720px) { .sheet .two { grid-template-columns: 1fr; } }
+.sheet table td.item { padding-left: 18px; color: var(--ink-3); font-size: .82rem; }
+.sheet .closing { margin-top: 12px; font-weight: 700; }
+
+/* counts strip */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+.counts .c { flex: 1 1 150px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 10px 12px; border-left: 3px solid var(--tool); }
+.counts .c .n { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.counts .c .l { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.bad { border-left-color: var(--bad); }
+.counts .c.bad .n { color: var(--bad); }
+
+.trader { margin: 0 0 18px; }
+.trader h4 { margin: 0 0 4px; font-size: .95rem; }
+
+@media print {
+  .hero, .tabs, .flash, .noprint, main > .note { display: none !important; }
+  .sheet { border: none; padding: 0; }
+}
+
+/* the data-file path is long; it must never push the theme button off screen */
+#data-file { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; }
+@media (max-width: 720px) { #data-file { display: none; } }

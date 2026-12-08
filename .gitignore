@@ -1,0 +1,18 @@
+# the built binary
+/commission-agent-consignment-ledger
+/commission-agent-consignment-ledger.exe
+
+# the ledger — these are the agent's accounts with farmers and traders, never commit them
+*-data.json
+*-data.json.tmp-*
+*.csv
+
+# scratch
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

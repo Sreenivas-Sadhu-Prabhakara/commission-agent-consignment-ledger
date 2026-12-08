@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Commission-Agent Consignment Ledger · Open MSME</title>
+<meta name="description" content="A free, single-binary ledger for mandi commission agents (arhtiyas): farmer consignments, lots sold to traders, commission, market fee and labour charges, advances, payments and receipts — with clean account statements for farmers and traders.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Consignment Ledger <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agriculture · India</p>
+    <h1>Commission-agent consignment ledger</h1>
+    <p class="lede">A mandi commission agent keeps a running account with every farmer who brings produce and every trader who buys it — arrivals, lots, advances, deductions, sales and commission. Generic accounting software has no idea what a consignment is. This ledger does, and it prints a clean statement for both sides of the counter.</p>
+    <div class="who">
+      <span class="pill">APMC commission agents (arhtiyas)</span>
+      <span class="pill reg">State APMC Acts · market-committee fees and charges</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>A farmer's tractor-trolley arrives with fifty bags of wheat. The agent holds it, auctions it in two or three lots to different traders at different rates, takes commission, collects the market fee and the hamali, sets off the advance he gave the farmer in March, pays out the rest — and then has to collect from each trader on their own schedule. One consignment touches four accounts and several charges. This ledger keeps all of it straight.</p>
+    <ul>
+      <li><strong>Arrivals.</strong> Each consignment: farmer, commodity, weight, bags, vehicle.</li>
+      <li><strong>Lots sold.</strong> A consignment is sold in as many lots as it takes, each to a trader at a rate per quintal. The ledger refuses to sell more than arrived, or before it arrived.</li>
+      <li><strong>Charges on every lot.</strong> Your tariff — commission, market fee, hamali, weighing, anything else — each worked out as a percentage, per quintal, per bag or per lot, and charged either to the farmer (deducted from proceeds) or to the trader (added to the bill). The charges are frozen on the sale, so changing your tariff later never rewrites a patti already issued.</li>
+      <li><strong>Advances, payments, receipts and notes.</strong> Advances to farmers, payments out, deductions for inputs supplied, receipts from traders, and credit or debit notes for anything else.</li>
+      <li><strong>Statements for both sides.</strong> A farmer's statement shows each arrival, each lot with its sale value and every deduction itemised, then advances and payments, with a running balance. A trader's shows each purchase with the charges added, and every receipt. Print it, or download it as CSV.</li>
+      <li><strong>Trader dues, aged.</strong> Receipts are set against each trader's oldest bills first; what is left is listed bill by bill with how many days late it is, against a payment period you set.</li>
+      <li><strong>Unsold produce</strong> by consignment, and a <strong>period summary</strong>: arrivals, lots, sale value, commission earned, market fee and labour charges collected to pass on, and what you owe farmers and are owed by traders.</li>
+    </ul>
+
+    <h2>Worked example</h2>
+    <p>The tariff below is the example one a new ledger starts with — <strong>illustrative rates, not rules</strong>: commission 2.5% and market fee 1% charged to the trader; hamali ₹10 a bag and weighing ₹5 a quintal charged to the farmer.</p>
+    <p>Ram Singh took a ₹20,000 advance on 15 March. On 1 April he brings 2,500 kg of wheat in 50 bags.</p>
+    <pre>Lot 1  2 Apr  1,500 kg (30 bags) to Gupta Traders   @ ₹2,425/qtl   sale value ₹36,375.00
+          farmer:  less hamali ₹300.00, weighing ₹75.00          net ₹36,000.00
+          trader:  add commission ₹909.38, market fee ₹363.75    bill ₹37,648.13
+Lot 2  3 Apr  1,000 kg (20 bags) to Bansal &amp; Sons   @ ₹2,450/qtl   sale value ₹24,500.00
+          farmer:  less hamali ₹200.00, weighing ₹50.00          net ₹24,250.00
+          trader:  add commission ₹612.50, market fee ₹245.00    bill ₹25,357.50</pre>
+    <p>Ram Singh's statement:</p>
+    <pre>15 Mar  Advance, cash                          Dr 20,000.00     20,000.00 Dr
+ 1 Apr  Arrival: Wheat, 2,500 kg, 50 bags
+ 2 Apr  Sale: 1,500 kg to Gupta Traders        Cr 36,000.00     16,000.00 Cr
+ 3 Apr  Sale: 1,000 kg to Bansal &amp; Sons        Cr 24,250.00     40,250.00 Cr
+ 5 Apr  Payment to farmer, bank                Dr 30,000.00     10,250.00 Cr
+Closing: ₹10,250.00 payable to Ram Singh</pre>
+    <p>Gupta Traders paid ₹30,000 on 10 April. With a 7-day payment period, on 20 April the ledger shows ₹7,648.13 still open on the 2 April bill, due 9 April, 11 days late. The month's summary shows ₹1,521.88 commission earned, ₹608.75 market fee and ₹625.00 labour charges collected to pass on — and the check that every paisa is accounted for: billed to traders (₹63,005.63) equals credited to farmers (₹60,250.00) plus every charge collected.</p>
+    <p>Every one of those figures is asserted by the tool's own tests.</p>
+
+    <h2>Who it's for</h2>
+    <p>Commission agents (arhtiyas, adatiyas, dalals — the name varies by state) licensed in a regulated agricultural market in <strong>India</strong>, who sell farmers' produce on consignment to licensed traders and keep running accounts with both. Small enough for one shop; no accountant needed to run it.</p>
+
+    <h2>The rules it implements</h2>
+    <p>Agricultural marketing is a State subject in India. Each state regulates its markets under its own Act — for example the <strong>Punjab Agricultural Produce Markets Act, 1961</strong> or the <strong>Maharashtra Agricultural Produce Marketing (Development and Regulation) Act, 1963</strong> — with its own rules and each market committee's bye-laws. The Government of India circulated a model law, <strong>The State/UT Agricultural Produce and Livestock Marketing (Promotion &amp; Facilitation) Act, 2017</strong>, which states adopt in whole, in part or not at all. Because the figures differ from state to state and change, <strong>this tool hard-wires none of them</strong>:</p>
+    <table class="breakdown">
+      <thead><tr><th>Norm</th><th>What the tool does</th></tr></thead>
+      <tbody>
+        <tr><td>Commission agents and traders are licensed by the market committee</td><td>Records your licence number and each trader's on every statement. It does not check them.</td></tr>
+        <tr><td>Commission rate, and whether the farmer or the buyer bears it</td><td>A tariff line you set — rate and payer. Check current rules.</td></tr>
+        <tr><td>Market fee on notified produce sold in the market</td><td>A tariff line you set — rate and payer — and the amount collected is shown in the summary as owed onward to the market committee. Check current rules.</td></tr>
+        <tr><td>Hamali, weighing and other charges set by bye-laws</td><td>Tariff lines you set, per bag, per quintal, per lot or as a percentage. Check current rules.</td></tr>
+        <tr><td>Time within which the buyer must pay</td><td>A payment period in days you set; trader bills are aged against it. Check current rules.</td></tr>
+        <tr><td>An itemised account to the farmer of what the produce fetched and what was deducted</td><td>The farmer's statement and the per-lot patti.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/commission-agent-consignment-ledger
+cd commission-agent-consignment-ledger
+go build -o commission-agent-consignment-ledger .
+./commission-agent-consignment-ledger
+
+# choose a different port or data file
+./commission-agent-consignment-ledger -addr 127.0.0.1:8146 -data ~/mandi-ledger.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so nobody else on your network can reach it unless you deliberately change <code>-addr</code>. Start under <strong>Tariff &amp; settings</strong>: enter your firm and licence, and replace the example rates with your market's.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file at the path given by <code>-data</code>, shown when the tool starts. It is written with owner-only permissions and atomically — to a temporary file beside it, then renamed into place — so an interrupted save cannot corrupt what you already had. Back it up by copying that file. Money is held as whole paise and weight as whole grams: no rounding drift, ever. Nothing leaves your machine — no account, no telemetry, no outside script or font, no connection to any market or government system.</p>
+
+    <div class="note">
+      <p><strong>What it does not do.</strong> It is not a full accounting package — no GST, TDS, income-tax or cash-book. It charges no interest on advances. It does not file or report anything to a market committee, e-NAM or any portal. A record cannot be edited, only deleted and re-entered, and a party with history cannot be deleted. It knows only what you enter, and its example tariff is not your market's: confirm every rate, payer and payment period with your market committee before you rely on it.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

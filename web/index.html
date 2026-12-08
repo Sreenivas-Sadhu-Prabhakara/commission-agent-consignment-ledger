@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Commission-Agent Consignment Ledger · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Consignment Ledger <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your ledger is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agriculture · India</p>
+    <h1>Commission-agent consignment ledger</h1>
+    <p class="lede">Farmers' arrivals, lots sold to traders, the charges on each lot, advances, payments and receipts — one ledger, and a clean statement for each side of the counter.</p>
+    <div class="who">
+      <span class="pill">APMC commission agents (arhtiyas)</span>
+      <span class="pill reg">State APMC Acts · market-committee fees and charges</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="arrivals" aria-pressed="true">Arrivals &amp; sales</button>
+    <button type="button" data-tab="money" aria-pressed="false">Advances &amp; payments</button>
+    <button type="button" data-tab="statement" aria-pressed="false">Statements</button>
+    <button type="button" data-tab="dues" aria-pressed="false">Balances &amp; dues</button>
+    <button type="button" data-tab="summary" aria-pressed="false">Period summary</button>
+    <button type="button" data-tab="parties" aria-pressed="false">Farmers &amp; traders</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Tariff &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── arrivals & sales ───────── -->
+  <section class="card panel" id="panel-arrivals">
+    <h2>Record an arrival</h2>
+    <form id="form-arrival" class="grid4" novalidate>
+      <div class="field"><label for="a-date">Date</label><input type="date" id="a-date" required></div>
+      <div class="field"><label for="a-farmer">Farmer</label><select id="a-farmer" data-farmers required></select></div>
+      <div class="field"><label for="a-commodity">Commodity</label><input type="text" id="a-commodity" list="commodities" maxlength="60" required></div>
+      <div class="field"><label for="a-weight">Weight <span class="hint">kg</span></label><input type="text" id="a-weight" inputmode="decimal" required></div>
+      <div class="field"><label for="a-bags">Bags <span class="hint">0 if loose</span></label><input type="number" id="a-bags" min="0" step="1" value="0"></div>
+      <div class="field"><label for="a-vehicle">Vehicle</label><input type="text" id="a-vehicle" maxlength="30"></div>
+      <div class="field span2"><label for="a-note">Note</label><input type="text" id="a-note" maxlength="200"></div>
+      <div class="btnrow span4"><button class="btn primary" type="submit">Record arrival</button></div>
+    </form>
+    <datalist id="commodities"></datalist>
+
+    <h2 class="sub">Sell a lot</h2>
+    <form id="form-sale" class="grid4" novalidate>
+      <div class="field"><label for="s-date">Date</label><input type="date" id="s-date" required></div>
+      <div class="field span2"><label for="s-consignment">From consignment <span class="hint">only those with produce left</span></label><select id="s-consignment" required></select></div>
+      <div class="field"><label for="s-trader">Trader</label><select id="s-trader" data-traders required></select></div>
+      <div class="field"><label for="s-weight">Weight <span class="hint">kg</span></label><input type="text" id="s-weight" inputmode="decimal" required></div>
+      <div class="field"><label for="s-bags">Bags</label><input type="number" id="s-bags" min="0" step="1" value="0"></div>
+      <div class="field"><label for="s-rate">Rate <span class="hint">₹ per quintal</span></label><input type="text" id="s-rate" inputmode="decimal" required></div>
+      <div class="btnrow span4">
+        <button class="btn ghost" type="button" id="s-preview">Work out the patti</button>
+        <button class="btn primary" type="submit">Record sale</button>
+      </div>
+    </form>
+    <div id="sale-preview"></div>
+
+    <h2 class="sub">Consignments</h2>
+    <div class="tablewrap"><table class="breakdown list" id="consignments"></table></div>
+
+    <h2 class="sub">Lots sold</h2>
+    <div class="tablewrap"><table class="breakdown list" id="sales"></table></div>
+  </section>
+
+  <!-- ───────── money ───────── -->
+  <section class="card panel" id="panel-money" hidden>
+    <h2>Advances, payments, receipts and notes</h2>
+    <form id="form-entry" class="grid4" novalidate>
+      <div class="field"><label for="e-date">Date</label><input type="date" id="e-date" required></div>
+      <div class="field"><label for="e-kind">Type</label>
+        <select id="e-kind">
+          <option value="advance">Advance to farmer</option>
+          <option value="payment">Payment to farmer</option>
+          <option value="deduction">Deduction from farmer</option>
+          <option value="receipt">Receipt from trader</option>
+          <option value="credit-note">Credit note (in the party's favour)</option>
+          <option value="debit-note">Debit note (against the party)</option>
+        </select></div>
+      <div class="field"><label for="e-party">Party</label><select id="e-party" required></select></div>
+      <div class="field"><label for="e-amount">Amount <span class="hint">₹</span></label><input type="text" id="e-amount" inputmode="decimal" required></div>
+      <div class="field"><label for="e-mode">Mode <span class="hint">cash, bank, UPI…</span></label><input type="text" id="e-mode" maxlength="30"></div>
+      <div class="field"><label for="e-ref">Reference</label><input type="text" id="e-ref" maxlength="60"></div>
+      <div class="field span2"><label for="e-note">Note</label><input type="text" id="e-note" maxlength="200"></div>
+      <div class="btnrow span4"><button class="btn primary" type="submit">Record</button></div>
+    </form>
+    <h2 class="sub">Entries</h2>
+    <div class="tablewrap"><table class="breakdown list" id="entries"></table></div>
+  </section>
+
+  <!-- ───────── statement ───────── -->
+  <section class="card panel" id="panel-statement" hidden>
+    <h2 class="noprint">Account statement</h2>
+    <form id="form-statement" class="grid4 noprint" novalidate>
+      <div class="field span2"><label for="st-party">Party</label><select id="st-party"></select></div>
+      <div class="field"><label for="st-from">From <span class="hint">blank: the beginning</span></label><input type="date" id="st-from"></div>
+      <div class="field"><label for="st-to">To <span class="hint">blank: to date</span></label><input type="date" id="st-to"></div>
+      <div class="btnrow span4">
+        <button class="btn primary" type="submit">Show statement</button>
+        <button class="btn ghost" type="button" id="st-print">Print</button>
+        <a class="btn ghost" id="st-csv" href="#" download>Download CSV</a>
+      </div>
+    </form>
+    <div id="statement"></div>
+  </section>
+
+  <!-- ───────── dues ───────── -->
+  <section class="card panel" id="panel-dues" hidden>
+    <h2>Balances, trader dues and unsold produce</h2>
+    <div class="field narrow"><label for="d-asof">As of <span class="hint">end of the day</span></label><input type="date" id="d-asof"></div>
+    <h3 class="sub">Every party's balance</h3>
+    <div class="tablewrap"><table class="breakdown list" id="balances"></table></div>
+    <h3 class="sub">Trader bills still unpaid <span class="hint" id="credit-days-hint"></span></h3>
+    <p class="hint">Receipts are set against a trader's oldest bills first.</p>
+    <div id="ageing"></div>
+    <h3 class="sub">Produce not yet sold</h3>
+    <div class="tablewrap"><table class="breakdown list" id="unsold"></table></div>
+  </section>
+
+  <!-- ───────── summary ───────── -->
+  <section class="card panel" id="panel-summary" hidden>
+    <h2>Period summary</h2>
+    <form id="form-summary" class="grid4 noprint" novalidate>
+      <div class="field"><label for="sm-from">From</label><input type="date" id="sm-from"></div>
+      <div class="field"><label for="sm-to">To</label><input type="date" id="sm-to"></div>
+      <div class="btnrow span2"><button class="btn primary" type="submit">Summarise</button></div>
+    </form>
+    <div id="summary"></div>
+  </section>
+
+  <!-- ───────── parties ───────── -->
+  <section class="card panel" id="panel-parties" hidden>
+    <h2>Add a farmer or trader</h2>
+    <form id="form-party" class="grid4" novalidate>
+      <div class="field"><label for="p-kind">Kind</label>
+        <select id="p-kind"><option value="farmer">Farmer</option><option value="trader">Trader (buyer)</option></select></div>
+      <div class="field"><label for="p-name">Name</label><input type="text" id="p-name" maxlength="80" required></div>
+      <div class="field"><label for="p-place">Village / town</label><input type="text" id="p-place" maxlength="80"></div>
+      <div class="field"><label for="p-phone">Phone</label><input type="text" id="p-phone" maxlength="30"></div>
+      <div class="field span2"><label for="p-licence">Licence no. <span class="hint">a trader's market licence, if you record it</span></label><input type="text" id="p-licence" maxlength="60"></div>
+      <div class="btnrow span2"><button class="btn primary" type="submit">Add</button></div>
+    </form>
+    <h2 class="sub">Farmers</h2>
+    <div class="tablewrap"><table class="breakdown list" id="farmers"></table></div>
+    <h2 class="sub">Traders</h2>
+    <div class="tablewrap"><table class="breakdown list" id="traders"></table></div>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Your details</h2>
+    <form id="form-settings" novalidate>
+      <div class="grid4">
+        <div class="field"><label for="g-agent">Agent's name</label><input type="text" id="g-agent" maxlength="80"></div>
+        <div class="field"><label for="g-firm">Firm</label><input type="text" id="g-firm" maxlength="80"></div>
+        <div class="field"><label for="g-licence">Commission-agent licence no.</label><input type="text" id="g-licence" maxlength="60"></div>
+        <div class="field"><label for="g-market">Market (mandi)</label><input type="text" id="g-market" maxlength="80"></div>
+        <div class="field span2"><label for="g-credit">Trader payment period <span class="hint">days after the sale before a bill is overdue — check current rules</span></label><input type="number" id="g-credit" min="0" max="365" step="1"></div>
+      </div>
+      <h2 class="sub">Tariff — charges levied on every lot sold</h2>
+      <p class="note">The rates shipped with a new ledger are <strong>examples, not rules</strong> — check current rules. Who bears the commission, the market-fee rate and the labour charges are set by your state's APMC Act and rules and your market committee's bye-laws, and they differ from state to state and change. Set your own market's notified figures. A change applies to sales recorded from now on; bills already issued keep the charges they were made with.</p>
+      <div class="tablewrap"><table class="breakdown list tariff" id="tariff"></table></div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="t-add">Add a charge</button>
+        <button class="btn ghost" type="button" id="t-defaults">Restore the example tariff</button>
+        <button class="btn primary" type="submit">Save settings</button>
+      </div>
+    </form>
+  </section>
+
+  <p class="note">A record-keeping aid, not legal or tax advice. It knows only what you enter; it files nothing and connects to no market-committee or government system. Confirm rates, payers and payment periods with your market committee.</p>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Your ledger stays on this machine</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
